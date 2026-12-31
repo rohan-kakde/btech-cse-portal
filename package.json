@@ -1,7 +1,1 @@
-{
-"name": "btech-cse-portal",
-"version": "1.0.0",
-"description": "B.Tech CSE Sem I & II Syllabus, Visual Lab & AI Study Portal (NEP 2024-25)",
-"type": "module",
-"private": true
-}
+{"name":"btech-cse-portal","version":"1.0.0","description":"B.Tech CSE Sem I & II Syllabus, Visual Lab & AI Study Portal (NEP 2024-25)","type":"module","private":true,"dependencies":{"@vercel/analytics":"^2.0.1"}}
