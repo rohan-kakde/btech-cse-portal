@@ -1,6 +1,29 @@
+const MAX_PROMPT_LENGTH = 4000;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 20;
+const rateLimitMap = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const timestamps = (rateLimitMap.get(ip) || []).filter(t => now - t < RATE_LIMIT_WINDOW_MS);
+  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+    rateLimitMap.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateLimitMap.set(ip, timestamps);
+  return false;
+}
+
 function getFriendlyError(status) {
-  if (status === 429 || status === 503) {
-    return "AI assistant is busy right now. Please try again in a moment.";
+  if (status === 400) {
+    return "Invalid request. Please check your prompt and try again.";
+  }
+  if (status === 429) {
+    return "Too many requests. Please wait a moment before trying again.";
+  }
+  if (status === 503) {
+    return "AI service is temporarily overloaded. Please try again in a moment.";
   }
   if (status === 504) {
     return "AI request timed out. Please try again in a moment.";
@@ -62,13 +85,25 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "AI assistant is not configured on the server yet." });
   }
 
+  const clientIp = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
+  if (isRateLimited(clientIp)) {
+    return res.status(429).json({ error: getFriendlyError(429) });
+  }
+
   try {
     const { prompt, stream = false, language, format = "markdown" } = req.body || {};
     let explanationLanguage = "English";
     if (language === "hi") explanationLanguage = "Hindi in Devanagari script";
     if (language === "hinglish") explanationLanguage = "Hinglish (a natural mix of Hindi and English in Latin script)";
-    if (typeof prompt !== "string" || !prompt.trim()) {
+    if (typeof prompt !== "string") {
+      return res.status(400).json({ error: "Prompt must be a text string." });
+    }
+    const trimmedPrompt = prompt.trim();
+    if (!trimmedPrompt) {
       return res.status(400).json({ error: "Please enter a question or prompt." });
+    }
+    if (trimmedPrompt.length > MAX_PROMPT_LENGTH) {
+      return res.status(400).json({ error: `Prompt is too long. Please keep it under ${MAX_PROMPT_LENGTH} characters.` });
     }
 
     const isQuiz = format === "quiz" && !stream;
@@ -95,7 +130,7 @@ export default async function handler(req, res) {
 
         try {
           const bodyPayload = {
-            contents: [{ parts: [{ text: prompt.trim() }] }],
+            contents: [{ parts: [{ text: trimmedPrompt }] }],
             systemInstruction: {
               parts: [{ text: systemText }]
             }

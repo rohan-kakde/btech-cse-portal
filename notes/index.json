@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "unitId": "s1-c-u3",
+      "semester": "sem1",
+      "subject": "Problem Solving using 'C'",
+      "title": "UNIT III: Arrays (1D & 2D)",
+      "path": "notes/sem1/s1-c-u3.md",
+      "contributors": ["rohan-kakde"],
+      "verified": true,
+      "updated": "2026-12-31"
+    },
+    {
+      "unitId": "s2-cao-u3",
+      "semester": "sem2",
+      "subject": "Computer Architecture & Organization",
+      "title": "UNIT III: Memory Organization",
+      "path": "notes/sem2/s2-cao-u3.md",
+      "contributors": ["rohan-kakde"],
+      "verified": true,
+      "updated": "2026-12-31"
+    }
+  ]
+}
+
