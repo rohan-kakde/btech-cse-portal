@@ -1936,121 +1936,318 @@
       </div>
     </section>
 <!-- ... existing code ... -->
-    // Initial boot
-    window.addEventListener("DOMContentLoaded", () => {
-      renderSyllabus();
+      <!-- Built-in Portal PYQ Archive (Static HTML Cards — Searchable & Filterable) -->
+      <div class="mt-8 pt-6 border-t border-warmBorder">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">
+              Portal PYQ Archive
+              <span class="text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-amberSoft text-amberDeep border border-amberLight ml-1">I SPY</span>
+            </h3>
+            <p class="text-xs text-stoneMuted mt-0.5">Direct PDFs bundled in <code class="font-mono text-amberDeep">Assests#1/</code> (Sem I, Sem II, IKS Basket A–D &amp; OOP).</p>
+          </div>
+          <span id="bundledPyqCount" class="text-xs font-mono text-stoneMuted"></span>
+        </div>
 
-      const ASSET_BASE = "./Assests%231/";
-      const BUNDLED_PYQS = [
-        { title: "Applied Algebra", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB1T02", examType: "SEE", year: 2025, exam: "Winter 2025", file: "btech-1-sem-applied-algebra-11052-winter-2025.pdf" },
-        { title: "Applied Physics", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB2T06", examType: "SEE", year: 2025, exam: "Summer 2025", file: "btech-1-sem-applied-physics-2210-summer-2025.pdf" },
-        { title: "Applied Physics & Semiconductor", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB2T06", examType: "SEE", year: 2025, exam: "Winter 2025", file: "btech-1-sem-applied-physics-and-semiconductor-physics-11032-winter-2025.pdf" },
-        { title: "Basic Electrical Engineering", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB1T04", examType: "SEE", year: 2019, exam: "Summer 2019", file: "btech-1-sem-basic-electrical-engineering-3284-summer-2019.pdf" },
-        { title: "Basics of Electronics Engg.", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB1T04", examType: "SEE", year: 2025, exam: "Winter 2025", file: "btech-1-sem-basic-of-electronics-engineering-11054-winter-2025.pdf" },
-        { title: "Communication Skills", sem: "sem1", semLabel: "Sem I", subjectCode: "BAE1T01", examType: "SEE", year: 2024, exam: "Winter 2024", file: "btech-1-sem-communication-skills-12614-winter-2024.pdf" },
-        { title: "Essentials of Chemistry", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB1T01", examType: "SEE", year: 2025, exam: "Winter 2025", file: "btech-1-sem-essentials-of-chemistry-11051-winter-2025.pdf" },
-        { title: "Problem Solving using 'C'", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB1T03", examType: "SEE", year: 2025, exam: "Winter 2025", file: "btech-1-sem-problem-solving-using-c-11053-winter-2025.pdf" },
-        { title: "Programming for Problem Solving", sem: "sem1", semLabel: "Sem I", subjectCode: "BCB1T03", examType: "SEE", year: 2024, exam: "Winter 2024", file: "btech-1-sem-programming-for-problem-solving-2636-winter-2024.pdf" },
-        { title: "Advanced Physics", sem: "sem2", semLabel: "Sem II", subjectCode: "BCB2T06", examType: "SEE", year: 2019, exam: "Summer 2019", file: "rtmnu-btech-2-sem-advanced-physics-3288-summer-2019-question-paper.pdf" },
-        { title: "Advanced Physics", sem: "sem2", semLabel: "Sem II", subjectCode: "BCB2T06", examType: "SEE", year: 2018, exam: "Winter 2018", file: "rtmnu-btech-2-sem-advanced-physics-winter-2018-question-paper.pdf" },
-        { title: "Computer Architecture", sem: "sem2", semLabel: "Sem II", subjectCode: "BCB2T08", examType: "SEE", year: 2025, exam: "Summer 2025", file: "btech-2-sem-computer-architecture-12641-summer-2025.pdf" },
-        { title: "Discrete Mathematics (MFCS)", sem: "sem2", semLabel: "Sem II", subjectCode: "BCB2T05", examType: "SEE", year: 2025, exam: "Summer 2025", file: "btech-2-sem-discrete-mathematics-12644-summer-2025.pdf" },
-        { title: "Mathematics-2", sem: "sem2", semLabel: "Sem II", subjectCode: "BCB2T05", examType: "SEE", year: 2022, exam: "Winter 2022", file: "btech-2-sem-mathematics-2-2501-winter-2022.pdf" },
-        { title: "Python Programming", sem: "sem2", semLabel: "Sem II", subjectCode: "BCB2T07", examType: "SEE", year: 2025, exam: "Winter 2025", file: "btech-cse-ce-it-cs-3-sem-python-programming-11125-winter-2025.pdf" },
-        { title: "IKS Basket - A", sem: "sem2", semLabel: "IKS (PYQ)", subjectCode: "BIK2T01", examType: "SEE", year: 2025, exam: "PYQ", file: "IKS BASKET - A.pdf" },
-        { title: "IKS Basket - B", sem: "sem2", semLabel: "IKS (PYQ)", subjectCode: "BIK2T01", examType: "SEE", year: 2025, exam: "PYQ", file: "IKS BASKET - B.pdf" },
-        { title: "IKS Basket - C", sem: "sem2", semLabel: "IKS (PYQ)", subjectCode: "BIK2T01", examType: "SEE", year: 2025, exam: "PYQ", file: "IKS BASKET - C.pdf" },
-        { title: "IKS Basket - D", sem: "sem2", semLabel: "IKS (PYQ)", subjectCode: "BIK2T01", examType: "SEE", year: 2025, exam: "PYQ", file: "IKS BASKET - D.pdf" },
-        { title: "OOP using C++", sem: "other", semLabel: "Other (PYQ)", subjectCode: "OTHER", examType: "SEE", year: 2025, exam: "PYQ", file: "OOP using C++.pdf" }
-      ];
-
-      const BUNDLED_NOTES = [
-        { title: "CAO — Unit 01 Notes", subject: "Computer Architecture", file: "2026-btech-1-year-computer-architecture-unit-01-notes.pdf" },
-        { title: "CAO — Unit 02 Notes", subject: "Computer Architecture", file: "2026-btech-1-year-computer-architecture-unit-02-notes.pdf" },
-        { title: "CAO — Unit 03 Notes", subject: "Computer Architecture", file: "2026-btech-1-year-computer-architecture-unit-03-notes.pdf" },
-        { title: "CAO — Unit 04 Notes", subject: "Computer Architecture", file: "2026-btech-1-year-computer-architecture-unit-04-notes.pdf" },
-        { title: "Applied Physics Notes", subject: "Physics (5.16 MB)", file: "APPLIED PHYSICS.pdf" },
-        { title: "MFCS Notes", subject: "Discrete Math (3.30 MB)", file: "MFCS.pdf" },
-        { title: "Python Programming Notes", subject: "Python (1.52 MB)", file: "PYTHON PROGRAMMING NOTES.pdf" }
-      ];
-
-      function renderBundledPyqs() {
-        const bundledPyqEl = document.getElementById("bundledPyqList");
-        if (!bundledPyqEl) return;
-        const semFilter = typeof pyqFilters !== "undefined" ? pyqFilters.sem : "all";
-        const subjFilter = typeof pyqFilters !== "undefined" ? pyqFilters.subject : "all";
-        const examFilter = typeof pyqFilters !== "undefined" ? pyqFilters.exam : "all";
-        const q = typeof pyqFilters !== "undefined" ? (pyqFilters.query || "").toLowerCase() : "";
-
-        const filtered = BUNDLED_PYQS.filter(item => {
-          if (semFilter !== "all" && item.sem !== semFilter) return false;
-          if (subjFilter !== "all" && !subjFilter.startsWith(item.subjectCode) && item.subjectCode !== subjFilter) return false;
-          if (examFilter !== "all" && item.examType !== examFilter) return false;
-          if (q) {
-            const hay = `${item.title} ${item.semLabel} ${item.subjectCode} ${item.exam} ${item.year} ${item.file}`.toLowerCase();
-            if (!q.split(/\s+/).every(word => hay.includes(word))) return false;
-          }
-          return true;
-        });
-
-        bundledPyqEl.innerHTML = "";
-        if (!filtered.length) {
-          bundledPyqEl.innerHTML = `<div class="col-span-full bg-cream rounded-xl border border-warmBorder p-6 text-center text-xs text-stoneMuted">No bundled PYQs match the current filters.</div>`;
-          return;
-        }
-
-        filtered.forEach(item => {
-          const a = document.createElement("a");
-          a.href = ASSET_BASE + encodeURIComponent(item.file);
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2";
-          a.innerHTML = `
+        <div id="bundledPyqGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Sem I PYQs -->
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">${item.semLabel}</span>
-                <span class="text-[10px] text-stoneMuted font-mono">${item.exam}</span>
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2025</span>
               </div>
-              <h4 class="font-serif font-semibold text-sm text-charcoal">${item.title}</h4>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Applied Algebra</h4>
             </div>
-            <span class="text-xs font-medium text-amberDeep">Open PDF →</span>
-          `;
-          bundledPyqEl.appendChild(a);
-        });
-      }
+            <a href="./Assests%231/btech-1-sem-applied-algebra-11052-winter-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
 
-      document.querySelectorAll(".pyq-sem-btn").forEach(btn => btn.addEventListener("click", renderBundledPyqs));
-      const pyqSubjEl = document.getElementById("pyqSubjectFilter");
-      const pyqExamEl = document.getElementById("pyqExamFilter");
-      const pyqSearchEl = document.getElementById("pyqSearch");
-      if (pyqSubjEl) pyqSubjEl.addEventListener("change", renderBundledPyqs);
-      if (pyqExamEl) pyqExamEl.addEventListener("change", renderBundledPyqs);
-      if (pyqSearchEl) pyqSearchEl.addEventListener("input", renderBundledPyqs);
-      renderBundledPyqs();
-
-      const bundledNotesEl = document.getElementById("bundledNotesList");
-      if (bundledNotesEl) {
-        bundledNotesEl.innerHTML = "";
-        BUNDLED_NOTES.forEach(item => {
-          const a = document.createElement("a");
-          a.href = ASSET_BASE + encodeURIComponent(item.file);
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2";
-          a.innerHTML = `
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
             <div>
-              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">${item.subject}</span>
-              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">${item.title}</h4>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Summer 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Applied Physics</h4>
             </div>
-            <span class="text-xs font-medium text-amberDeep">Open Notes PDF →</span>
-          `;
-          bundledNotesEl.appendChild(a);
-        });
-      }
-    });
-  </script>
-</body>
-</html>
+            <a href="./Assests%231/btech-1-sem-applied-physics-2210-summer-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Applied Physics &amp; Semiconductor</h4>
+            </div>
+            <a href="./Assests%231/btech-1-sem-applied-physics-and-semiconductor-physics-11032-winter-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Summer 2019</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Basic Electrical Engineering</h4>
+            </div>
+            <a href="./Assests%231/btech-1-sem-basic-electrical-engineering-3284-summer-2019.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Basics of Electronics Engg.</h4>
+            </div>
+            <a href="./Assests%231/btech-1-sem-basic-of-electronics-engineering-11054-winter-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2024</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Communication Skills</h4>
+            </div>
+            <a href="./Assests%231/btech-1-sem-communication-skills-12614-winter-2024.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Essentials of Chemistry</h4>
+            </div>
+            <a href="./Assests%231/btech-1-sem-essentials-of-chemistry-11051-winter-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Problem Solving using 'C'</h4>
+            </div>
+            <a href="./Assests%231/btech-1-sem-problem-solving-using-c-11053-winter-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem1" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem I</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2024</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Programming for Problem Solving</h4>
+            </div>
+            <a href="./Assests%231/btech-1-sem-programming-for-problem-solving-2636-winter-2024.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <!-- Sem II PYQs -->
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem II</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Summer 2019</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Advanced Physics</h4>
+            </div>
+            <a href="./Assests%231/rtmnu-btech-2-sem-advanced-physics-3288-summer-2019-question-paper.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem II</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2018</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Advanced Physics</h4>
+            </div>
+            <a href="./Assests%231/rtmnu-btech-2-sem-advanced-physics-winter-2018-question-paper.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem II</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Summer 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Computer Architecture</h4>
+            </div>
+            <a href="./Assests%231/btech-2-sem-computer-architecture-12641-summer-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem II</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Summer 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Discrete Mathematics (MFCS)</h4>
+            </div>
+            <a href="./Assests%231/btech-2-sem-discrete-mathematics-12644-summer-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem II</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2022</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Mathematics-2</h4>
+            </div>
+            <a href="./Assests%231/btech-2-sem-mathematics-2-2501-winter-2022.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Sem II</span>
+                <span class="text-[10px] text-stoneMuted font-mono">Winter 2025</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">Python Programming</h4>
+            </div>
+            <a href="./Assests%231/btech-cse-ce-it-cs-3-sem-python-programming-11125-winter-2025.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <!-- IKS Basket & OOP PYQs -->
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">IKS (PYQ)</span>
+                <span class="text-[10px] text-stoneMuted font-mono">PYQ</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">IKS Basket - A</h4>
+            </div>
+            <a href="./Assests%231/IKS%20BASKET%20-%20A.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">IKS (PYQ)</span>
+                <span class="text-[10px] text-stoneMuted font-mono">PYQ</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">IKS Basket - B</h4>
+            </div>
+            <a href="./Assests%231/IKS%20BASKET%20-%20B.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">IKS (PYQ)</span>
+                <span class="text-[10px] text-stoneMuted font-mono">PYQ</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">IKS Basket - C</h4>
+            </div>
+            <a href="./Assests%231/IKS%20BASKET%20-%20C.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="sem2" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">IKS (PYQ)</span>
+                <span class="text-[10px] text-stoneMuted font-mono">PYQ</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">IKS Basket - D</h4>
+            </div>
+            <a href="./Assests%231/IKS%20BASKET%20-%20D.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+
+          <div data-pyq-card data-sem="all" data-exam="SEE" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-amberSoft text-amberDeep">Other (PYQ)</span>
+                <span class="text-[10px] text-stoneMuted font-mono">PYQ</span>
+              </div>
+              <h4 class="font-serif font-semibold text-sm text-charcoal">OOP using C++</h4>
+            </div>
+            <a href="./Assests%231/OOP%20using%20C%2B%2B.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open PDF →</a>
+          </div>
+        </div>
+      </div>
+<!-- ... existing code ... -->
+      <!-- Verified Study Notes PDFs (Static HTML Cards — Searchable & Filterable) -->
+      <div class="mt-8 pt-6 border-t border-warmBorder no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Verified Study Notes PDFs</h3>
+            <p class="text-xs text-stoneMuted mt-0.5">Direct PDF notes bundled in <code class="font-mono text-amberDeep">Assests#1/</code>. For extra Semester I notes, check <a href="https://www.rtmnuonline.com/" target="_blank" rel="noopener noreferrer" class="text-amberDeep font-medium hover:underline">rtmnuonline.com</a>.</p>
+          </div>
+          <span id="bundledNotesCount" class="text-xs font-mono text-stoneMuted"></span>
+        </div>
+
+        <div id="bundledNotesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div data-note-card data-sem="sem2" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">Computer Architecture</span>
+              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">CAO — Unit 01 Notes</h4>
+            </div>
+            <a href="./Assests%231/2026-btech-1-year-computer-architecture-unit-01-notes.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open Notes PDF →</a>
+          </div>
+
+          <div data-note-card data-sem="sem2" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">Computer Architecture</span>
+              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">CAO — Unit 02 Notes</h4>
+            </div>
+            <a href="./Assests%231/2026-btech-1-year-computer-architecture-unit-02-notes.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open Notes PDF →</a>
+          </div>
+
+          <div data-note-card data-sem="sem2" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">Computer Architecture</span>
+              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">CAO — Unit 03 Notes</h4>
+            </div>
+            <a href="./Assests%231/2026-btech-1-year-computer-architecture-unit-03-notes.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open Notes PDF →</a>
+          </div>
+
+          <div data-note-card data-sem="sem2" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">Computer Architecture</span>
+              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">CAO — Unit 04 Notes</h4>
+            </div>
+            <a href="./Assests%231/2026-btech-1-year-computer-architecture-unit-04-notes.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open Notes PDF →</a>
+          </div>
+
+          <div data-note-card data-sem="sem2" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">Physics (5.16 MB)</span>
+              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">Applied Physics Notes</h4>
+            </div>
+            <a href="./Assests%231/APPLIED%20PHYSICS.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open Notes PDF →</a>
+          </div>
+
+          <div data-note-card data-sem="sem2" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">Discrete Math (3.30 MB)</span>
+              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">MFCS Notes</h4>
+            </div>
+            <a href="./Assests%231/MFCS.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open Notes PDF →</a>
+          </div>
+
+          <div data-note-card data-sem="sem2" class="bg-white rounded-2xl border border-warmBorder p-4 shadow-sm hover:border-amberMid transition flex flex-col justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-cream border border-warmBorder text-stoneMuted">Python (1.52 MB)</span>
+              <h4 class="font-serif font-semibold text-sm text-charcoal mt-1.5">Python Programming Notes</h4>
+            </div>
+            <a href="./Assests%231/PYTHON%20PROGRAMMING%20NOTES.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-amberDeep hover:underline">Open Notes PDF →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- ... existing code ... -->
+    // Initial boot
+   
+<!-- ... existing code ... -->
   <!-- Printable Notes Booklet (visible only in @media print) -->
   <div id="printNotesBooklet" class="hidden max-w-4xl mx-auto p-6 text-charcoal"></div>
   <script src="./data/syllabus.js"></script>
@@ -2061,6 +2258,65 @@
   <!-- ======================= APPLICATION SCRIPT ======================= -->
   <script>
     // Complete B.Tech CSE (NEP 2024-25) Syllabus Data
+     window.addEventListener("DOMContentLoaded", () => {
+      renderSyllabus();
+
+      // Filter static PYQ cards using existing search & semester/exam controls
+      function filterStaticPyqCards() {
+        const q = (document.getElementById("pyqSearch")?.value || "").trim().toLowerCase();
+        const activeSemBtn = document.querySelector('.pyq-sem-btn[aria-pressed="true"]');
+        const sem = activeSemBtn ? activeSemBtn.dataset.pyqSem : "all";
+        const exam = document.getElementById("pyqExamFilter")?.value || "all";
+
+        const cards = document.querySelectorAll("[data-pyq-card]");
+        let visible = 0;
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const cardSem = card.dataset.sem || "all";
+          const cardExam = card.dataset.exam || "all";
+          const matchSem = sem === "all" || cardSem === "all" || cardSem === sem;
+          const matchExam = exam === "all" || cardExam === exam;
+          const matchQuery = !q || text.includes(q);
+          const show = matchSem && matchExam && matchQuery;
+          card.classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+        const countEl = document.getElementById("bundledPyqCount");
+        if (countEl) countEl.textContent = `Showing ${visible} / ${cards.length}`;
+      }
+
+      // Filter static Notes PDF cards using existing search & semester controls
+      function filterStaticNoteCards() {
+        const q = (document.getElementById("notesSearch")?.value || "").trim().toLowerCase();
+        const activeSemBtn = document.querySelector(".notes-sem-btn.bg-amberSoft");
+        const sem = activeSemBtn ? activeSemBtn.dataset.notesSem : "all";
+
+        const cards = document.querySelectorAll("[data-note-card]");
+        let visible = 0;
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const cardSem = card.dataset.sem || "all";
+          const matchSem = sem === "all" || cardSem === "all" || cardSem === sem;
+          const matchQuery = !q || text.includes(q);
+          const show = matchSem && matchQuery;
+          card.classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+        const countEl = document.getElementById("bundledNotesCount");
+        if (countEl) countEl.textContent = `Showing ${visible} / ${cards.length}`;
+      }
+
+      document.getElementById("pyqSearch")?.addEventListener("input", filterStaticPyqCards);
+      document.getElementById("pyqExamFilter")?.addEventListener("change", filterStaticPyqCards);
+      document.querySelectorAll(".pyq-sem-btn").forEach(btn => btn.addEventListener("click", () => setTimeout(filterStaticPyqCards, 0)));
+
+      document.getElementById("notesSearch")?.addEventListener("input", filterStaticNoteCards);
+      document.getElementById("clearNotesSearch")?.addEventListener("click", () => setTimeout(filterStaticNoteCards, 0));
+      document.querySelectorAll(".notes-sem-btn").forEach(btn => btn.addEventListener("click", () => setTimeout(filterStaticNoteCards, 0)));
+
+      filterStaticPyqCards();
+      filterStaticNoteCards();
+    });
     const SYLLABUS = {
       sem1: {
         label: "Semester I",
