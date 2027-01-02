@@ -144,7 +144,17 @@
     /* Amber fills keep white label text readable on dark surfaces. */
     @media screen {
       :root[data-theme="dark"] .bg-amberDeep,
+      :root[data-theme="dark"] .bg-amberDeep,
       :root[data-theme="dark"] .bg-amberMid { background-color: #B45309 !important; }
+      :root[data-theme="dark"] .bg-charcoal.text-white {
+        background-color: rgb(var(--c-inverse)) !important;
+        color: #F5F5F4 !important;
+        border: 1px solid rgb(var(--c-warm-border));
+      }
+      :root[data-theme="dark"] #recCodeBox,
+      :root[data-theme="dark"] #sim-linux .bg-charcoal {
+        background-color: rgb(var(--c-inverse)) !important;
+      }
     }
 
     /* Editorial warm ambient glow & smooth motion */
@@ -703,7 +713,7 @@
 
         <!-- Category Filter Chips -->
         <div id="categoryFilters" class="flex flex-wrap items-center gap-1.5">
-          <button data-cat="ALL" class="cat-chip px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-white">All</button>
+          <button data-cat="ALL" class="cat-chip px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-cream">All</button>
           <button data-cat="BSC" class="cat-chip px-3 py-1 rounded-full text-xs font-medium bg-white border border-warmBorder text-stoneMuted hover:border-amberMid">BSC</button>
           <button data-cat="ESC" class="cat-chip px-3 py-1 rounded-full text-xs font-medium bg-white border border-warmBorder text-stoneMuted hover:border-amberMid">ESC</button>
           <button data-cat="PCC" class="cat-chip px-3 py-1 rounded-full text-xs font-medium bg-white border border-warmBorder text-stoneMuted hover:border-amberMid">PCC</button>
@@ -2422,7 +2432,7 @@
         document.querySelectorAll(".cat-chip").forEach(b => {
           const isAll = b.dataset.cat === "ALL";
           b.className = isAll
-            ? "cat-chip px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-white"
+            ? "cat-chip px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-cream"
             : "cat-chip px-3 py-1 rounded-full text-xs font-medium bg-white border border-warmBorder text-stoneMuted hover:border-amberMid";
         });
       }
@@ -3944,7 +3954,7 @@
         document.querySelectorAll(".cat-chip").forEach(b => {
           b.className = "cat-chip px-3 py-1 rounded-full text-xs font-medium bg-white border border-warmBorder text-stoneMuted hover:border-amberMid";
         });
-        btn.className = "cat-chip px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-white";
+        btn.className = "cat-chip px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-cream";
         renderSyllabus();
       });
     });
