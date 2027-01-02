@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import vm from 'node:vm';
 
 import '../js/theme.js';
 
@@ -72,4 +73,35 @@ test('index.html wires the theme switcher end to end', () => {
   assert.match(html, /id="themeToggleBtn"/);
   assert.match(html, /data-theme/);
   assert.match(html, /themechange/);
+});
+
+test('theme.js survives a throwing window.localStorage getter on load and applyTheme', () => {
+  const code = readFileSync(join(repoRoot, 'js', 'theme.js'), 'utf8');
+  const attrs = {};
+  const fakeWindow = {
+    matchMedia: () => ({ matches: true })
+  };
+  Object.defineProperty(fakeWindow, 'localStorage', {
+    get() {
+      const err = new Error('Access is denied for this document');
+      err.name = 'SecurityError';
+      throw err;
+    }
+  });
+  const context = {
+    window: fakeWindow,
+    document: {
+      documentElement: {
+        setAttribute: (k, v) => { attrs[k] = v; }
+      },
+      dispatchEvent: () => {}
+    }
+  };
+
+  vm.runInNewContext(code, context);
+  assert.equal(attrs['data-theme'], 'dark');
+
+  const applied = context.window.BtechTheme.applyTheme('sepia');
+  assert.equal(applied, 'sepia');
+  assert.equal(attrs['data-theme'], 'sepia');
 });

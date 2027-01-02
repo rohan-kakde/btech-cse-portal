@@ -24,6 +24,14 @@
     return THEMES[(index + 1) % THEMES.length];
   }
 
+  function getSafeStorage() {
+    try {
+      return typeof window !== 'undefined' ? window.localStorage : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
   function readSavedTheme(storage) {
     try {
       return storage ? storage.getItem(STORAGE_KEY) : null;
@@ -46,7 +54,7 @@
      rest of the app (canvas sims and the concept graph listen for this). */
   function applyTheme(theme, storage, root, doc) {
     var target = root || (typeof document !== 'undefined' ? document.documentElement : null);
-    var store = storage || (typeof window !== 'undefined' ? window.localStorage : null);
+    var store = storage || getSafeStorage();
     var docRef = doc || (typeof document !== 'undefined' ? document : null);
     var resolved = isValidTheme(theme) ? theme : 'cream';
     if (target && target.setAttribute) target.setAttribute('data-theme', resolved);
@@ -79,7 +87,7 @@
   /* Runs synchronously in <head> so the saved/OS theme is set before the
      first paint. */
   if (typeof document !== 'undefined' && document.documentElement) {
-    var initial = resolveTheme(readSavedTheme(window.localStorage), systemPrefersDark());
+    var initial = resolveTheme(readSavedTheme(getSafeStorage()), systemPrefersDark());
     document.documentElement.setAttribute('data-theme', initial);
   }
 })();
